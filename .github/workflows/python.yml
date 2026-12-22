@@ -1,0 +1,50 @@
+name: Python and PostgreSQL
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_DB: doxa_lab
+          POSTGRES_USER: doxa_test
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 127.0.0.1:5432:5432
+        options: >-
+          --health-cmd "pg_isready -U doxa_test -d doxa_lab"
+          --health-interval 5s --health-timeout 3s --health-retries 10
+    env:
+      DOXA_TEST_ACCOUNTS_URL: postgresql+psycopg://doxa_api@127.0.0.1/doxa_lab
+      PGHOST: 127.0.0.1
+      PGUSER: doxa_test
+      PGDATABASE: doxa_lab
+      DOXA_TEST_DATABASE_URL: postgresql+psycopg://doxa_reader@127.0.0.1/doxa_lab
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Run standard library checks before installation
+        run: |
+          python scripts/demo.py
+          python ai-engine/tests/test_compare.py
+      - run: python -m pip install -c constraints.txt -e ai-engine -e 'backend/python-api[test,postgres]'
+      - run: python -m pip check
+      - run: ruff check . && ruff format --check .
+      - run: python scripts/typecheck.py
+      - name: Verify database lab and its replay
+        run: |
+          psql -X -v ON_ERROR_STOP=1 -f database/postgres/lab.sql
+          psql -X -v ON_ERROR_STOP=1 -f database/postgres/lab.sql
+          psql -X -v ON_ERROR_STOP=1 -c "CREATE ROLE doxa_reader LOGIN"
+          psql -X -v ON_ERROR_STOP=1 -f database/postgres/reader.sql
+          psql -X -v ON_ERROR_STOP=1 -U doxa_reader -f database/postgres/tests/reader.sql
+          psql -X -v ON_ERROR_STOP=1 -c "CREATE ROLE doxa_api LOGIN"
+          psql -X -v ON_ERROR_STOP=1 -f database/postgres/api.sql
+      - run: python -m pytest -q
+      - run: python ai-engine/training/evaluate_parser.py
