@@ -1,0 +1,134 @@
+[
+  {
+    "id": "web-client",
+    "text": "Maintained a ReactJS dashboard. Rewrote its JS widgets in JavaScript.",
+    "skills": ["react", "javascript"]
+  },
+  {
+    "id": "cache-migration",
+    "text": "Moved the session cache to a NoSQL store (Redis).",
+    "skills": ["nosql", "redis"]
+  },
+  {
+    "id": "compiled-tools",
+    "text": "C++17 | C# | .NET Core",
+    "skills": ["c++", "c#", ".net"]
+  },
+  {
+    "id": "embedded",
+    "text": "Wrote drivers in C and tested them on Linux.",
+    "skills": ["c", "linux"]
+  },
+  {
+    "id": "feedback",
+    "text": "Gave students feedback on how to react to a change in scope.",
+    "skills": []
+  },
+  {
+    "id": "ml-project",
+    "text": "Machine learning project\n• Python 3 for cleaning\n• sklearn for classification",
+    "skills": ["machine learning", "python", "scikit-learn"]
+  },
+  {
+    "id": "cloud-disclaimer",
+    "text": "Deployed with Azure. I have no experience with AWS.",
+    "skills": ["azure"]
+  },
+  {
+    "id": "coursework",
+    "text": "Courses in object-oriented programming and data structures & algorithms.",
+    "skills": ["oop", "dsa"]
+  },
+  {
+    "id": "site",
+    "text": "Portfolio at https://projects.example.org/rust/guide",
+    "skills": []
+  },
+  {
+    "id": "search-service",
+    "text": "Added Elasticsearch to a Ruby service for product search.",
+    "skills": ["elasticsearch", "ruby"]
+  },
+  {
+    "id": "statistics",
+    "text": "I used R for summaries and made plots in R.",
+    "skills": ["r"]
+  },
+  {
+    "id": "delivery",
+    "text": "Configured CI/CD with GitHub Actions for a container built with Docker.",
+    "skills": ["ci/cd", "github actions", "docker"]
+  },
+  {
+    "id": "jvm",
+    "text": "Minimum qualifications\n- Java\n- Spring Boot\nPreferred skills: JUnit5",
+    "required": ["java", "spring boot"],
+    "preferred": ["junit"]
+  },
+  {
+    "id": "warehouse",
+    "text": "Required: SQL, Postgres. Preferred: pandas. Benefits: paid Git courses.",
+    "required": ["sql", "postgresql"],
+    "preferred": ["pandas"]
+  },
+  {
+    "id": "server",
+    "text": "Node.js (required), TypeScript (preferred)",
+    "required": ["node.js"],
+    "preferred": ["typescript"]
+  },
+  {
+    "id": "unlabelled",
+    "text": "Build REST APIs using FastAPI and Python.",
+    "required": ["rest", "fastapi", "python"],
+    "preferred": []
+  },
+  {
+    "id": "platform",
+    "text": "Must-have: Kubernetes, Bash\nNice-to-have: K8s, GCP",
+    "required": ["kubernetes", "bash"],
+    "preferred": ["google cloud"]
+  },
+  {
+    "id": "inference",
+    "text": "Required: PyTorch\nExperience with TensorFlow would be a plus.",
+    "required": ["pytorch"],
+    "preferred": ["tensorflow"]
+  },
+  {
+    "id": "support",
+    "text": "Be ready to go the extra mile. Shifts include a rest period.",
+    "required": [],
+    "preferred": []
+  },
+  {
+    "id": "languages",
+    "text": "Mandatory skills: Go, C programming\nOptional: Rust",
+    "required": ["go", "c"],
+    "preferred": ["rust"]
+  },
+  {
+    "id": "design",
+    "text": "Preferred: Figma and HTML5",
+    "required": [],
+    "preferred": ["figma", "html"]
+  },
+  {
+    "id": "storage",
+    "text": "Required: Mongo DB. No prior knowledge of MySQL is needed.",
+    "required": ["mongodb"],
+    "preferred": []
+  },
+  {
+    "id": "retrieval",
+    "text": "Required skills: retrieval-augmented generation and natural language processing\nBonus: LangChain",
+    "required": ["rag", "nlp"],
+    "preferred": ["langchain"]
+  },
+  {
+    "id": "events",
+    "text": "Requirements: Apache Kafka, Maven",
+    "required": ["apache kafka", "maven"],
+    "preferred": []
+  }
+]

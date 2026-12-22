@@ -1,0 +1,1163 @@
+{
+  "projects": [
+    {
+      "id": "python-parser",
+      "kind": "project",
+      "skills": [
+        "python"
+      ],
+      "title": "Build a résumé skill parser",
+      "why": "A short parser exercises Python strings, sets and dictionaries on real spelling variations.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "Python functions",
+        "Basic regular expressions"
+      ],
+      "steps": [
+        "Write five synthetic résumé lines with JS, JavaScript, Java and C++.",
+        "Map each spelling to a canonical name. Match whole names before short tokens.",
+        "Return a sorted list of distinct skills and keep the first matching line as evidence."
+      ],
+      "check": "Pass five alias tests, including one where JavaScript alone never yields Java.",
+      "question": "Why would a simple substring check fail here?",
+      "evidence": [
+        "Parser source",
+        "Synthetic fixtures and test output"
+      ]
+    },
+    {
+      "id": "java-eligibility",
+      "kind": "project",
+      "skills": [
+        "java",
+        "oop",
+        "spring boot",
+        "junit",
+        "maven"
+      ],
+      "title": "Build a Spring Boot eligibility service",
+      "why": "A Java rule object separates placement policy from HTTP handling. JUnit tests make each decision reproducible.",
+      "difficulty": "Intermediate",
+      "hours": 9,
+      "prerequisites": [
+        "Java classes",
+        "A JDK and Maven"
+      ],
+      "steps": [
+        "Create a Maven project with Spring Web and JUnit. Model a drive rule and an applicant as separate classes.",
+        "Write a service that returns a reason and one of eligible, ineligible or manual review. Send incomplete records to review.",
+        "Expose a POST endpoint and test the rule without starting the server."
+      ],
+      "check": "For a 7.0 minimum, test 6.99, 7.0, 7.01 and missing CGPA. Verify the reason in all four cases.",
+      "question": "Which class should change when the college revises its eligibility policy?",
+      "evidence": [
+        "Service diagram",
+        "Four passing JUnit cases",
+        "Sample JSON response"
+      ]
+    },
+    {
+      "id": "job-autocomplete",
+      "kind": "project",
+      "skills": [
+        "dsa",
+        "data structures",
+        "algorithms"
+      ],
+      "title": "Rank job suggestions with a trie and heap",
+      "why": "Prefix lookup and top-k selection make the cost of each data structure measurable.",
+      "difficulty": "Intermediate",
+      "hours": 8,
+      "prerequisites": [
+        "Maps",
+        "Recursion",
+        "Big O notation"
+      ],
+      "steps": [
+        "Generate 1,000 synthetic job titles with popularity counts. Break ties by title.",
+        "Implement a reference search using a prefix scan and a full sort.",
+        "Index titles in a trie. Keep only the five best matches in a min-heap while traversing the matching subtree."
+      ],
+      "check": "Match the reference output on 20 prefixes, including empty and absent prefixes. Record timings and index size.",
+      "question": "When could scanning a list be faster than searching a trie?",
+      "evidence": [
+        "Both implementations",
+        "Benchmark script and results"
+      ]
+    },
+    {
+      "id": "placement-queries",
+      "kind": "project",
+      "skills": [
+        "sql",
+        "postgresql",
+        "mysql",
+        "sqlite"
+      ],
+      "title": "Query a placement dashboard",
+      "why": "Joins connect applications to drives. Grouping counts candidates, and a query plan shows the cost of filtering.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "A local SQL database",
+        "Primary and foreign keys"
+      ],
+      "steps": [
+        "Seed drives and applications in each database you want to practise. Include a drive with no applications.",
+        "Use a left join and conditional counts to report totals and shortlist rates for each drive.",
+        "Inspect a date-filtered query with EXPLAIN, add an index on the drive and application date, then inspect the plan again."
+      ],
+      "check": "Verify totals against a hand-counted fixture. Compare both plans on 10,000 rows and explain whether the engine used the index.",
+      "question": "How can a WHERE filter accidentally remove drives with zero applications?",
+      "evidence": [
+        "SQL scripts with synthetic data",
+        "Before and after query plans"
+      ]
+    },
+    {
+      "id": "docker-api",
+      "kind": "project",
+      "skills": [
+        "docker"
+      ],
+      "title": "Containerize the matching API",
+      "why": "Packaging the API and its local skill catalog together makes the same comparison reproducible on another machine.",
+      "difficulty": "Beginner",
+      "hours": 3,
+      "prerequisites": [
+        "A working local API",
+        "Docker Engine or a compatible runtime"
+      ],
+      "steps": [
+        "Write a Dockerfile that installs the analysis package and the FastAPI app in a slim Python image.",
+        "Start Uvicorn on 0.0.0.0 in the container. Publish its port on localhost and add a health check for GET /health.",
+        "Build and run the image. Send the sample résumé and job to POST /api/v1/matches."
+      ],
+      "check": "The container reports healthy, GET /health returns 200 and the sample returns 50% coverage.",
+      "question": "What changes when Uvicorn listens on 127.0.0.1 inside a container?",
+      "evidence": [
+        "Dockerfile and build commands",
+        "Passing health check and sample response"
+      ]
+    },
+    {
+      "id": "git-review",
+      "kind": "project",
+      "skills": [
+        "git",
+        "github"
+      ],
+      "title": "Prepare a feature branch for review",
+      "why": "A small parser change gives you a focused diff to inspect and explain in a pull request.",
+      "difficulty": "Beginner",
+      "hours": 2,
+      "prerequisites": [
+        "A local Git repository",
+        "Working parser tests"
+      ],
+      "steps": [
+        "Create a branch with git switch -c feature/skill-alias. Pick an alias absent from the dictionary.",
+        "Add a failing alias test, update the dictionary and rerun the test. Stage only those changes.",
+        "Inspect git diff --staged, commit locally and draft a GitHub pull request explaining the change and how to test it."
+      ],
+      "check": "The new test fails before the fix and passes afterward. The branch diff contains only the alias and its test.",
+      "question": "What is the difference between git diff and git diff --staged?",
+      "evidence": [
+        "Reviewed diff",
+        "Local pull request draft with test results"
+      ]
+    },
+    {
+      "id": "report-ui",
+      "kind": "project",
+      "skills": [
+        "react",
+        "typescript"
+      ],
+      "title": "Build an accessible match report",
+      "why": "Typed React state keeps counts, editable skills and failure messages in sync with a comparison response.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "JavaScript functions",
+        "HTML forms"
+      ],
+      "steps": [
+        "Define TypeScript types for the match response, including nullable coverage.",
+        "Render a labelled score and keyboard-accessible skill controls. Recalculate after a correction.",
+        "Announce failures to screen readers and keep the edited form available for retry."
+      ],
+      "check": "Use the keyboard to confirm Git and move from 2 of 4 to 3 of 4. Simulate a failed request and retry without losing input.",
+      "question": "Why does a missing percentage need a different UI state from zero coverage?",
+      "evidence": [
+        "Component code",
+        "Keyboard walkthrough",
+        "Passing interaction tests"
+      ]
+    },
+    {
+      "id": "tfidf-ranking",
+      "kind": "project",
+      "skills": [
+        "machine learning",
+        "nlp",
+        "scikit-learn",
+        "data science"
+      ],
+      "title": "Compare keyword search with TF-IDF",
+      "why": "A labelled retrieval task shows when weighted terms improve job ranking and where both methods miss synonyms.",
+      "difficulty": "Intermediate",
+      "hours": 8,
+      "prerequisites": [
+        "Python collections",
+        "Basic vectors"
+      ],
+      "steps": [
+        "Write 20 synthetic jobs and 10 queries with relevant job IDs. Keep near-duplicate queries in the same split.",
+        "Rank by keyword overlap. Then fit a scikit-learn TF-IDF vectorizer on the jobs and rank by cosine similarity.",
+        "Choose settings on development queries. Compute Recall@5 on held-out queries and inspect two disagreements."
+      ],
+      "check": "Report both methods on the same held-out query IDs. Include query counts, scores, timings and two example errors or ties.",
+      "question": "Why can TF-IDF miss a relevant job when a query uses a synonym?",
+      "evidence": [
+        "Labelled synthetic examples",
+        "Reproducible comparison script",
+        "Metrics table with limitations"
+      ]
+    },
+    {
+      "id": "placement-rag",
+      "kind": "project",
+      "skills": [
+        "rag"
+      ],
+      "title": "Answer placement questions with citations",
+      "why": "Retrieving a supporting passage before answering gives a reader a way to check every claim.",
+      "difficulty": "Intermediate",
+      "hours": 9,
+      "prerequisites": [
+        "Python dictionaries",
+        "Local text search"
+      ],
+      "steps": [
+        "Split a synthetic placement guide into passages, retaining document, page and access metadata.",
+        "Filter by reader permissions before retrieval. Rank passages locally and return a supporting quotation with its page.",
+        "Add an insufficient-evidence response. Test an unrelated question and a passage containing a misleading instruction."
+      ],
+      "check": "Check page citations for five supported questions. Two unsupported questions must abstain, and a private page must never appear for another reader.",
+      "question": "Why should access checks happen before ranking passages?",
+      "evidence": [
+        "Synthetic guide",
+        "Questions with expected pages",
+        "Citation and access tests"
+      ]
+    },
+    {
+      "id": "accountable-api",
+      "kind": "project",
+      "skills": [
+        "fastapi",
+        "rest",
+        "pytest"
+      ],
+      "title": "Test a skill comparison endpoint",
+      "why": "A typed request model and HTTP tests keep the public contract predictable when the input is messy.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "Python functions",
+        "JSON and HTTP basics"
+      ],
+      "steps": [
+        "Define a FastAPI request model with text limits and an optional list of corrections.",
+        "Call a pure comparison function from POST /api/v1/matches. Return a nullable coverage value.",
+        "Write pytest cases with TestClient for valid, blank, oversized and corrected requests."
+      ],
+      "check": "Verify 50% for the sample, null for no requirements and 422 for invalid fields. Check that an empty override clears the list.",
+      "question": "Why do an omitted list and an empty list mean different things to the API?",
+      "evidence": [
+        "Typed route and schema",
+        "Pytest output with response examples"
+      ]
+    },
+    {
+      "id": "web-accessibility",
+      "kind": "project",
+      "skills": [
+        "html",
+        "css",
+        "tailwind css"
+      ],
+      "title": "Design a responsive skills form",
+      "why": "A pair of labelled inputs makes keyboard order, text wrapping and CSS layout easy to verify.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "An HTML document",
+        "Browser developer tools"
+      ],
+      "steps": [
+        "Create a form using native labels, two text areas and a submit button.",
+        "Use CSS Grid to stack inputs on narrow screens and align them on desktop. Recreate the layout with Tailwind utilities if practising Tailwind.",
+        "Add a visible focus indicator and an error message linked to each input."
+      ],
+      "check": "At widths of 320 and 1280 pixels, tab through both fields and submit. Confirm error text remains visible without horizontal scrolling.",
+      "question": "How does a label help someone navigating with a screen reader?",
+      "evidence": [
+        "HTML and styles",
+        "Two viewport captures with synthetic text"
+      ]
+    },
+    {
+      "id": "js-feedback",
+      "kind": "project",
+      "skills": [
+        "javascript"
+      ],
+      "title": "Handle a slow comparison request",
+      "why": "The browser can receive stale results after a student changes a field. JavaScript promises let you manage that timing explicitly.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "HTML forms",
+        "Basic JavaScript functions"
+      ],
+      "steps": [
+        "Read both text areas and use fetch to request a comparison.",
+        "Cancel the previous request when input changes. Ignore replies from earlier requests.",
+        "Show an accessible error and preserve both inputs for retry."
+      ],
+      "check": "Delay the first response by two seconds and submit again. Only the second result should appear, even after the first request settles.",
+      "question": "Why can a request complete successfully after a user no longer wants its result?",
+      "evidence": [
+        "Fetch helper",
+        "A test with reversed response order"
+      ]
+    },
+    {
+      "id": "node-reminders",
+      "kind": "project",
+      "skills": [
+        "node.js",
+        "express.js"
+      ],
+      "title": "Preview interview reminders in Node.js",
+      "why": "Express request handlers and Node tests can model duplicate events without contacting an email service.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "JavaScript arrays",
+        "Node.js and npm"
+      ],
+      "steps": [
+        "Use Express to accept a synthetic event ID and an interview time with a UTC offset.",
+        "Store accepted event IDs in a Set. Return a reminder preview for the first occurrence and a duplicate status for retries.",
+        "Test the route with the Node test runner. Keep delivery disabled."
+      ],
+      "check": "Send one event three times and verify one preview. Reject times without offsets. Document what happens after a restart.",
+      "question": "How would you keep deduplication working after a server restarts?",
+      "evidence": [
+        "Event examples",
+        "Node test log",
+        "A note on persistence"
+      ]
+    },
+    {
+      "id": "nosql-chat",
+      "kind": "project",
+      "skills": [
+        "nosql",
+        "mongodb"
+      ],
+      "title": "Model a private conversation history",
+      "why": "Document design changes how many records a chat query reads and which access checks it must pass.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "Local MongoDB",
+        "Basic document queries"
+      ],
+      "steps": [
+        "Create synthetic conversations with member IDs and separate message documents.",
+        "Enforce a unique conversation and client-event ID pair. Add an index for time-ordered reads.",
+        "Check membership before every read and fetch message pages using a stable time and ID cursor."
+      ],
+      "check": "Read three ten-message pages with no gaps or repeats, reject one duplicate write and deny a nonmember.",
+      "question": "Why might embedding all messages in a single conversation document cause trouble?",
+      "evidence": [
+        "Collection and index definitions",
+        "Pagination and access tests"
+      ]
+    },
+    {
+      "id": "redis-rate-limit",
+      "kind": "project",
+      "skills": [
+        "redis"
+      ],
+      "title": "Implement an expiring request limit",
+      "why": "A local Redis counter illustrates atomic updates, expiration and what to do when a dependency goes offline.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "Local Redis",
+        "A test HTTP endpoint"
+      ],
+      "steps": [
+        "Use a synthetic client ID and a fixed time window to form a Redis key.",
+        "Increment the key and set its expiry in one transaction. Return a retry delay when the limit is reached.",
+        "Simulate concurrent calls, the next window and a Redis outage. Document the fallback."
+      ],
+      "check": "With a limit of five, allow exactly five of ten requests in one window. Verify a fresh window works and an outage returns a controlled error.",
+      "question": "Why can separate increment and expiration commands leave a permanent key?",
+      "evidence": [
+        "Counter code",
+        "Concurrency and outage tests"
+      ]
+    },
+    {
+      "id": "c-tokenizer",
+      "kind": "project",
+      "skills": [
+        "c"
+      ],
+      "title": "Tokenize a skill list in C",
+      "why": "Scanning comma-separated input builds practice with character arrays, bounds and null termination.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "A C compiler",
+        "Arrays and pointers"
+      ],
+      "steps": [
+        "Read one bounded line of input. Reject a line that exceeds the buffer.",
+        "Split on commas, trim surrounding spaces and skip empty tokens.",
+        "Store distinct tokens and print them in sorted order. Keep C, C++ and C# separate."
+      ],
+      "check": "Pass cases for empty input, repeated delimiters, duplicates, C-family names and input longer than the buffer.",
+      "question": "How do you leave room for the terminating null character?",
+      "evidence": [
+        "C source",
+        "Compiler flags and boundary-test output"
+      ]
+    },
+    {
+      "id": "cpp-ranking",
+      "kind": "project",
+      "skills": [
+        "c++"
+      ],
+      "title": "Keep the top five matches in C++",
+      "why": "A priority queue limits memory usage when ranking a stream of job records.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "C++ standard library",
+        "Sorting"
+      ],
+      "steps": [
+        "Define a record with job ID and overlap count. Decide which ID wins a tie.",
+        "Write a full sort as the reference result. Implement a second version using std::priority_queue.",
+        "Stream 10,000 generated records through both versions and compare the winning IDs."
+      ],
+      "check": "Get the same five IDs for both implementations across 20 seeds, including ties. Retain at most five ranked records between updates.",
+      "question": "Which item should appear at the top of a heap that keeps only the best five records?",
+      "evidence": [
+        "Reference sort and heap code",
+        "Time and memory comparison"
+      ]
+    },
+    {
+      "id": "dotnet-timeline",
+      "kind": "project",
+      "skills": [
+        "c#",
+        ".net"
+      ],
+      "title": "Build a .NET application timeline",
+      "why": "A C# enum and transition function make invalid application history visible before it reaches storage.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        ".NET SDK",
+        "Classes and collections"
+      ],
+      "steps": [
+        "Use a C# enum for application states and records for timestamped events.",
+        "Implement allowed transitions and require a human reviewer ID for shortlisting.",
+        "Replay synthetic events in a console app. Reject transitions from withdrawn or rejected states."
+      ],
+      "check": "Replay one valid history and reject three invalid ones, including a shortlist without a reviewer.",
+      "question": "How does an event history help you explain a state change?",
+      "evidence": [
+        "C# state model",
+        "Tests and synthetic console output"
+      ]
+    },
+    {
+      "id": "local-llm",
+      "kind": "project",
+      "skills": [
+        "llm",
+        "langchain"
+      ],
+      "title": "Check a local model’s interview feedback",
+      "why": "A narrow LangChain pipeline makes it possible to check whether suggested feedback is supported by the student’s words.",
+      "difficulty": "Intermediate",
+      "hours": 8,
+      "prerequisites": [
+        "Python strings",
+        "A small CPU model that fits local memory"
+      ],
+      "steps": [
+        "Write five synthetic answers and a two-point rubric. Build a prompt template that treats the answers as data.",
+        "Connect LangChain to a local model with tracing disabled. Require one exact supporting quote for each awarded point.",
+        "Reject any quote absent from the answer. Compare against hand scores and record model size, latency and memory."
+      ],
+      "check": "Test five answers and one instruction hidden inside an answer. Every displayed quote must be present verbatim or the app must abstain.",
+      "question": "Why does checking a quotation still leave room for an incorrect score?",
+      "evidence": [
+        "Rubric and synthetic cases",
+        "Local model settings",
+        "Comparison table"
+      ]
+    },
+    {
+      "id": "shell-smoke",
+      "kind": "project",
+      "skills": [
+        "linux",
+        "bash"
+      ],
+      "title": "Write a Linux health-check script",
+      "why": "A Bash script can turn a flaky startup into a repeatable check with useful exit codes.",
+      "difficulty": "Beginner",
+      "hours": 3,
+      "prerequisites": [
+        "A Linux shell",
+        "curl and a local API"
+      ],
+      "steps": [
+        "Accept a local base URL as a quoted argument. Query /health with a short timeout.",
+        "Retry up to three times with a delay between attempts. Print only the status and elapsed time.",
+        "Return a nonzero exit code on failure. Run the script with the service online and offline."
+      ],
+      "check": "Verify exit code zero for a healthy service and a nonzero code after three failed attempts. Check that no response bodies appear in logs.",
+      "question": "Why should a CI job check the exit code instead of reading console text?",
+      "evidence": [
+        "Bash script",
+        "Two runs with exit codes"
+      ]
+    },
+    {
+      "id": "ci-gate",
+      "kind": "project",
+      "skills": [
+        "github actions",
+        "ci/cd"
+      ],
+      "title": "Create a test gate for pull requests",
+      "why": "A CI workflow turns working local checks into a reproducible build policy.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "Git basics",
+        "A tested Python package"
+      ],
+      "steps": [
+        "Draft a local GitHub Actions workflow for pull requests with read-only permissions and a job timeout.",
+        "Set up the Python version, install pinned dependencies and run the unit suite before building a package.",
+        "Lint the workflow with actionlint. Rehearse the commands locally with a passing test and an intentionally failing one."
+      ],
+      "check": "The workflow passes static checks. The local command sequence builds a package only when tests pass. Record which checks still require a hosted runner.",
+      "question": "Why can a locally passing workflow still fail on a hosted runner?",
+      "evidence": [
+        "Workflow YAML",
+        "Local pass and failure logs"
+      ]
+    },
+    {
+      "id": "kubernetes-probe",
+      "kind": "project",
+      "skills": [
+        "kubernetes"
+      ],
+      "title": "Test a local readiness probe",
+      "why": "A readiness probe lets Kubernetes exclude an instance that has started but cannot answer requests yet.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "A small API image",
+        "A local Kubernetes cluster such as kind"
+      ],
+      "steps": [
+        "Load the image into the local cluster. Create a single-replica Deployment with CPU and memory limits.",
+        "Add a readiness probe for /health and route a ClusterIP Service to the pod.",
+        "Set an incorrect probe path, inspect the ready endpoints, then restore the correct path."
+      ],
+      "check": "Show that the ready endpoint count drops from one to zero and returns to one in the local cluster.",
+      "question": "How does a readiness failure differ from a liveness failure?",
+      "evidence": [
+        "Local manifests",
+        "Readiness events and recovery steps"
+      ]
+    },
+    {
+      "id": "aws-storage",
+      "kind": "project",
+      "skills": [
+        "aws"
+      ],
+      "title": "Validate a private S3 bucket template",
+      "why": "An offline CloudFormation exercise makes access settings and object retention explicit without creating cloud resources.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "YAML",
+        "A local cfn-lint installation"
+      ],
+      "steps": [
+        "Draft a CloudFormation template for a synthetic upload bucket with the four public-access blocks enabled.",
+        "Require encrypted storage and a seven-day expiration rule. Use generated names.",
+        "Lint the template locally and add assertions for every public-access flag and the lifecycle rule. Leave it undeployed."
+      ],
+      "check": "cfn-lint reports no errors and the local policy test fails when any one public-access flag is removed.",
+      "question": "Which privacy risks remain even when a bucket blocks all public access?",
+      "evidence": [
+        "CloudFormation source",
+        "Local policy checks and limitations"
+      ]
+    },
+    {
+      "id": "azure-storage",
+      "kind": "project",
+      "skills": [
+        "azure"
+      ],
+      "title": "Check an Azure storage policy offline",
+      "why": "Bicep exposes the defaults that affect whether uploaded documents could become publicly readable.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "Bicep CLI",
+        "JSON inspection"
+      ],
+      "steps": [
+        "Write a Bicep template for a storage account with anonymous blob access disabled.",
+        "Require HTTPS and a minimum TLS version. Compile the template locally with bicep build.",
+        "Inspect the generated JSON in a test. Try a copy with one protection disabled. Leave the template undeployed."
+      ],
+      "check": "The local test accepts the first template and rejects a version that permits anonymous access or plain HTTP.",
+      "question": "Why does disabling anonymous blob access still leave a need for role-based permissions?",
+      "evidence": [
+        "Bicep source",
+        "Generated policy tests",
+        "Undeployed architecture sketch"
+      ]
+    },
+    {
+      "id": "gcp-storage",
+      "kind": "project",
+      "skills": [
+        "google cloud"
+      ],
+      "title": "Test a Google Cloud storage policy",
+      "why": "A mocked Terraform plan shows how to test a storage resource before any cloud account is connected.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "Terraform with mock provider support",
+        "Basic HCL"
+      ],
+      "steps": [
+        "Define a Google Cloud Storage bucket with uniform bucket access, public access prevention and an expiry rule.",
+        "Use a mocked Google provider with a fictional project ID. Write plan-only assertions for those three settings.",
+        "Run terraform test locally with the mocked provider. Disable one setting and observe the failed assertion. Do not deploy."
+      ],
+      "check": "Three assertions pass on the intended configuration, and one fails for the weakened policy. Record what a mock cannot prove.",
+      "question": "Why would a real cloud environment still require an access review after these tests pass?",
+      "evidence": [
+        "Terraform module",
+        "Mocked plan test results"
+      ]
+    },
+    {
+      "id": "skill-metrics",
+      "kind": "project",
+      "skills": [
+        "numpy",
+        "pandas"
+      ],
+      "title": "Measure skill extraction errors",
+      "why": "pandas can align predicted and labelled skills by sample ID. NumPy makes the metric arithmetic easy to inspect.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "Python sets",
+        "Basic statistics"
+      ],
+      "steps": [
+        "Create 20 synthetic rows with sample IDs, expected skill sets and parser outputs.",
+        "Join by ID in pandas and count true positives, false positives and missed skills per row.",
+        "Use NumPy to compute micro precision, recall and F1 with explicit handling of zero denominators."
+      ],
+      "check": "Check the calculations on two hand-scored examples and one empty set. Report counts and sample size with the metrics.",
+      "question": "How can one frequent skill hide poor results on rare skills?",
+      "evidence": [
+        "Labelled synthetic table",
+        "Metric script",
+        "Error breakdown by skill"
+      ]
+    },
+    {
+      "id": "tiny-network",
+      "kind": "project",
+      "skills": [
+        "deep learning",
+        "pytorch",
+        "artificial intelligence"
+      ],
+      "title": "Classify job text with a small neural network",
+      "why": "A CPU-sized PyTorch classifier lets you test whether a hidden layer improves on a simple rule.",
+      "difficulty": "Intermediate",
+      "hours": 9,
+      "prerequisites": [
+        "Python arrays",
+        "Basic probability",
+        "CPU build of PyTorch"
+      ],
+      "steps": [
+        "Label synthetic descriptions by job family and split by template so close variations stay together.",
+        "Fit the vocabulary on training rows only. Build a keyword baseline and a small PyTorch network with one hidden layer.",
+        "Record the random seed, stop on validation loss and evaluate both approaches on held-out descriptions."
+      ],
+      "check": "Compare macro F1 on identical test rows. Include class counts, a confusion matrix and peak memory. Explain one prediction.",
+      "question": "Why can splitting near-duplicate job descriptions across training and test data inflate the result?",
+      "evidence": [
+        "Model and baseline code",
+        "Synthetic split IDs",
+        "Evaluation report"
+      ]
+    },
+    {
+      "id": "tf-tags",
+      "kind": "project",
+      "skills": [
+        "tensorflow"
+      ],
+      "title": "Predict multiple skill tags in Keras",
+      "why": "A multi-label task exercises TensorFlow preprocessing, independent output probabilities and threshold selection.",
+      "difficulty": "Intermediate",
+      "hours": 8,
+      "prerequisites": [
+        "Python arrays",
+        "Local CPU installation of TensorFlow"
+      ],
+      "steps": [
+        "Create synthetic descriptions with multiple labels and keep related templates in the same split.",
+        "Adapt a Keras TextVectorization layer on the training data. Train a small dense model with sigmoid outputs and binary cross-entropy.",
+        "Select a threshold on validation data. Compare with literal search on the untouched test split."
+      ],
+      "check": "Report held-out precision and recall for each of three tags. Include a case where two tags are present together.",
+      "question": "Why are independent sigmoid outputs useful when a job can require several skills?",
+      "evidence": [
+        "Reproducible training script",
+        "Split counts and per-tag results"
+      ]
+    },
+    {
+      "id": "r-analytics",
+      "kind": "project",
+      "skills": [
+        "r"
+      ],
+      "title": "Plot response rates in R",
+      "why": "A grouped analysis in R highlights how sample size and reporting windows change the meaning of a percentage.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "Basic statistics",
+        "A local R installation"
+      ],
+      "steps": [
+        "Generate a synthetic applications data frame with submission date, department and first reply date.",
+        "Select applications with a full 30-day observation window. Count replies within those 30 days by department.",
+        "Hide groups with fewer than ten records and plot rates alongside numerator and denominator."
+      ],
+      "check": "Verify a hand-built group with four replies in ten applications yields 40%. Confirm a nine-record group is suppressed.",
+      "question": "Why would including yesterday’s applications bias a 30-day response rate?",
+      "evidence": [
+        "R script",
+        "Annotated plot",
+        "Suppression tests"
+      ]
+    },
+    {
+      "id": "figma-flow",
+      "kind": "project",
+      "skills": [
+        "figma"
+      ],
+      "title": "Prototype a skill correction in Figma",
+      "why": "Reusable component variants make it easier to see how a correction changes both the score and the project list.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "Access to a Figma editor",
+        "The synthetic sample comparison"
+      ],
+      "steps": [
+        "Design variants for found, missing and manually confirmed skills using auto layout.",
+        "Build desktop and mobile frames for the sample. Connect the Git control to the corrected report.",
+        "Add an error state and annotate tab order, accessible names and the intended screen reader update."
+      ],
+      "check": "The prototype changes from 50% to 75% after one Git confirmation. Check text contrast and show a 320-pixel frame with no clipped labels.",
+      "question": "Which accessibility properties still require testing in the implemented browser UI?",
+      "evidence": [
+        "Exported frames with synthetic text",
+        "Interaction notes",
+        "Contrast checks"
+      ]
+    },
+    {
+      "id": "go-health",
+      "kind": "project",
+      "skills": [
+        "go"
+      ],
+      "title": "Probe local services concurrently in Go",
+      "why": "A bounded worker pool introduces Go channels, timeouts and cancellation without depending on a remote site.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "Go modules",
+        "HTTP status codes"
+      ],
+      "steps": [
+        "Use httptest to create healthy, failing and slow local endpoints.",
+        "Limit concurrency to two workers and give each request a context deadline.",
+        "Collect status and elapsed time through a channel. Cancel unused work and return a stable report sorted by service name."
+      ],
+      "check": "Tests detect 200, 503 and deadline exceeded. Run the race detector and verify that slow calls finish within the deadline plus a small margin.",
+      "question": "Why might an unbuffered channel block after the caller cancels a request?",
+      "evidence": [
+        "Go source",
+        "Local probe tests",
+        "Race detector output"
+      ]
+    },
+    {
+      "id": "kotlin-calendar",
+      "kind": "project",
+      "skills": [
+        "kotlin"
+      ],
+      "title": "Build a Kotlin interview calendar",
+      "why": "Nullable values and sealed results make conflicting or incomplete interview slots explicit.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "Kotlin collections",
+        "A JVM and Kotlin compiler"
+      ],
+      "steps": [
+        "Model slots with immutable start and end instants. Represent missing dates with nullable types.",
+        "Return a sealed result for available, conflicting and incomplete slots.",
+        "Sort existing slots by start time. Check overlaps and display available times in a chosen time zone."
+      ],
+      "check": "Pass tests for adjacent meetings, partial overlap, identical slots, a missing end and equivalent instants in two time zones.",
+      "question": "Why is comparing raw local clock strings unsafe when interviews span time zones?",
+      "evidence": [
+        "Kotlin data model",
+        "Overlap and time zone tests"
+      ]
+    },
+    {
+      "id": "swift-plan",
+      "kind": "project",
+      "skills": [
+        "swift"
+      ],
+      "title": "Track project checkpoints in Swift",
+      "why": "A command-line plan exercises Swift structs, Codable and explicit decoding errors without a mobile emulator.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "Swift toolchain",
+        "JSON arrays"
+      ],
+      "steps": [
+        "Create Codable structs for projects and checkpoints. Give each checkpoint a stable ID.",
+        "Read a local synthetic plan and calculate completion from unique checkpoint IDs.",
+        "Update one checkpoint, save a new file and load it again. Handle damaged JSON without overwriting the original."
+      ],
+      "check": "Verify an empty plan, one of three checkpoints complete, a repeated update and a malformed file that remains unchanged.",
+      "question": "How does a stable identifier help when a user changes a checkpoint title?",
+      "evidence": [
+        "Swift package",
+        "Round-trip and error tests"
+      ]
+    },
+    {
+      "id": "rust-index",
+      "kind": "project",
+      "skills": [
+        "rust"
+      ],
+      "title": "Index a project catalog in Rust",
+      "why": "An inverted index gives hands-on practice with ownership, borrowing and fallible JSON parsing.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "Cargo",
+        "Rust collections"
+      ],
+      "steps": [
+        "Deserialize local project records into structs with serde. Return meaningful errors for missing fields.",
+        "Build a HashMap from skill ID to project IDs. Avoid cloning full project descriptions.",
+        "Compare lookups against a full scan, including duplicate and unknown skills."
+      ],
+      "check": "Verify equal results for every skill in the local catalog. Test malformed JSON and a nonexistent file without panics.",
+      "question": "When is it easier to store project IDs than references to project structs?",
+      "evidence": [
+        "Rust CLI",
+        "Index comparison tests"
+      ]
+    },
+    {
+      "id": "ruby-digest",
+      "kind": "project",
+      "skills": [
+        "ruby"
+      ],
+      "title": "Generate a weekly practice digest in Ruby",
+      "why": "Enumerables and date parsing turn a set of study sessions into a useful local report.",
+      "difficulty": "Beginner",
+      "hours": 3,
+      "prerequisites": [
+        "Ruby arrays",
+        "CSV basics"
+      ],
+      "steps": [
+        "Read a synthetic CSV of session ID, date, topic and minutes.",
+        "Validate dates and durations, remove repeated session IDs and group by week and topic.",
+        "Write a Markdown digest locally. Include the busiest topic and the number of distinct sessions."
+      ],
+      "check": "Two 45-minute sessions and one repeated row should yield 90 minutes. Include a case crossing a week boundary.",
+      "question": "Why should you deduplicate by session ID before grouping by topic?",
+      "evidence": [
+        "Ruby script",
+        "Sample CSV and digest",
+        "Minitest results"
+      ]
+    },
+    {
+      "id": "php-filter",
+      "kind": "project",
+      "skills": [
+        "php"
+      ],
+      "title": "Filter a job board in PHP",
+      "why": "A read-only search page combines GET parameters, prepared statements and escaped HTML output.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "PHP with PDO SQLite",
+        "Basic SQL"
+      ],
+      "steps": [
+        "Seed a local SQLite database with synthetic jobs and work modes.",
+        "Validate the selected work mode and bind the role search term through PDO.",
+        "Escape displayed values with htmlspecialchars. Render a clear message when no jobs match."
+      ],
+      "check": "Test all work modes, an empty result, a title containing an apostrophe and a title with literal angle brackets.",
+      "question": "Why does a prepared SQL statement still leave a need for HTML escaping?",
+      "evidence": [
+        "PHP search page",
+        "Synthetic fixtures and test cases"
+      ]
+    },
+    {
+      "id": "django-bookmarks",
+      "kind": "project",
+      "skills": [
+        "django"
+      ],
+      "title": "Save jobs with the Django ORM",
+      "why": "A saved-job feature combines relational constraints, user ownership and safe form handling.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "Python classes",
+        "Django project setup"
+      ],
+      "steps": [
+        "Define Job and SavedJob models. Constrain each user and job pair to be unique, then run migrations.",
+        "Create a login-protected POST view that uses the current user and get_or_create. Enable CSRF protection.",
+        "List only the signed-in user’s saved jobs and add an owner-filtered removal action."
+      ],
+      "check": "With two synthetic accounts, verify a duplicate save creates one row and the second user cannot view or remove the first user’s bookmark.",
+      "question": "Why is a database uniqueness constraint still needed if the form hides the Save button?",
+      "evidence": [
+        "Models and migration",
+        "Ownership and duplicate tests"
+      ]
+    },
+    {
+      "id": "flask-catalog",
+      "kind": "project",
+      "skills": [
+        "flask"
+      ],
+      "title": "Serve a project catalog with Flask",
+      "why": "A small app factory separates data loading from HTTP filters and makes route tests independent.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "Python dictionaries",
+        "JSON files"
+      ],
+      "steps": [
+        "Create a Flask app factory that accepts an in-memory test catalog.",
+        "Serve GET /projects with skill and maximum-hour filters. Validate the hour limit.",
+        "Use Flask’s test client to check both filters together, an empty list and malformed input."
+      ],
+      "check": "An exact hour-limit match is included, a longer task is excluded, and a negative limit returns 400 with a readable message.",
+      "question": "How does injecting catalog data simplify route tests?",
+      "evidence": [
+        "App factory and filter function",
+        "Flask test client results"
+      ]
+    },
+    {
+      "id": "graphql-drives",
+      "kind": "project",
+      "skills": [
+        "graphql"
+      ],
+      "title": "Query placement drives with GraphQL",
+      "why": "A typed schema and nested resolvers expose the cost of fetching related records one at a time.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "A local GraphQL library",
+        "Relational data"
+      ],
+      "steps": [
+        "Define public Drive and Company types with a paginated drives query. Exclude applicant details.",
+        "Seed ten synthetic drives across three companies. Count reads while resolving the company for each drive.",
+        "Batch company reads by ID and cap the number of drives per request."
+      ],
+      "check": "Return the same ten records before and after batching. Verify at most two data reads for the page and a clear error for an excessive page size.",
+      "question": "Why can a single GraphQL request produce many database queries?",
+      "evidence": [
+        "Schema and resolvers",
+        "Read counts and query examples"
+      ]
+    },
+    {
+      "id": "vue-planner",
+      "kind": "project",
+      "skills": [
+        "vue.js"
+      ],
+      "title": "Plan a study week in Vue",
+      "why": "Reactive state and computed properties keep the remaining time accurate as students select projects.",
+      "difficulty": "Beginner",
+      "hours": 4,
+      "prerequisites": [
+        "JavaScript arrays",
+        "Vue single-file components"
+      ],
+      "steps": [
+        "Create a Vue component with a weekly hour budget and a list of catalog projects.",
+        "Use v-model for selections and computed properties for estimated hours and remaining capacity.",
+        "Show an accessible warning when selected hours exceed the budget. Preserve the selection while editing the budget."
+      ],
+      "check": "With a five-hour budget, selecting two- and three-hour projects leaves zero. Adding a third project triggers a warning, and deselecting it clears the warning.",
+      "question": "Why use a computed value instead of storing a second mutable total?",
+      "evidence": [
+        "Vue component",
+        "Budget boundary tests"
+      ]
+    },
+    {
+      "id": "angular-filters",
+      "kind": "project",
+      "skills": [
+        "angular"
+      ],
+      "title": "Filter vacancies with Angular forms",
+      "why": "Typed reactive forms and an observable search stream help avoid outdated results after rapid edits.",
+      "difficulty": "Intermediate",
+      "hours": 6,
+      "prerequisites": [
+        "TypeScript types",
+        "Angular CLI"
+      ],
+      "steps": [
+        "Build a reactive form for a role and work mode. Validate the available work modes.",
+        "Use debounceTime and switchMap to query a local fixture service. Keep errors inside the request stream.",
+        "Render loading, empty and error states. Provide a labelled reset button."
+      ],
+      "check": "Delay the first query and type a second one. Assert that only the newest results appear and that search still works after one failure.",
+      "question": "Why does the location of catchError matter for a search field?",
+      "evidence": [
+        "Component and service",
+        "Observable timing tests"
+      ]
+    },
+    {
+      "id": "next-catalog",
+      "kind": "project",
+      "skills": [
+        "next.js"
+      ],
+      "title": "Build a shareable Next.js project catalog",
+      "why": "Server-rendered routes can make a public project filter reproducible without putting résumé text in a URL.",
+      "difficulty": "Intermediate",
+      "hours": 5,
+      "prerequisites": [
+        "React components",
+        "Next.js App Router"
+      ],
+      "steps": [
+        "Read a local catalog from a server component. Give each public project a detail route by ID.",
+        "Use URL parameters for public skill and difficulty filters. Reject unknown project IDs with a 404.",
+        "Add a loading state and a clear-filter link. Keep personal details out of paths and query parameters."
+      ],
+      "check": "Open a filtered URL in a new browser context and verify the same project IDs. Test an unknown ID and the empty list state.",
+      "question": "Which values belong in public URL parameters, and which should remain private?",
+      "evidence": [
+        "Next.js routes",
+        "Link and 404 tests"
+      ]
+    }
+  ],
+  "stretch": {
+    "id": "stretch-audit",
+    "kind": "stretch",
+    "skills": [],
+    "title": "Audit the matcher on unseen examples",
+    "why": "All listed requirements are covered. A useful next challenge is to find mistakes in what the parser detects.",
+    "difficulty": "Beginner",
+    "hours": 4,
+    "prerequisites": [
+      "A working matcher",
+      "Sets and basic testing"
+    ],
+    "steps": [
+      "Write ten synthetic résumé and job pairs. Label required, preferred and résumé skills by hand.",
+      "Run the matcher on the examples. Count false positives and omissions separately.",
+      "Choose one failure, add a regression test and check the change against a separate set of examples."
+    ],
+    "check": "Publish before and after counts with sample sizes and one remaining limitation, even if the counts do not improve.",
+    "question": "Why should you evaluate your change on examples you did not use to tune it?",
+    "evidence": [
+      "Synthetic cases",
+      "Regression test",
+      "Error analysis"
+    ]
+  }
+}

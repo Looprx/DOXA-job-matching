@@ -1,0 +1,24 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doxa-api"
+version = "0.1.0"
+requires-python = ">=3.11"
+dependencies = [
+    "doxa-engine==0.1.0",
+    "fastapi>=0.120,<1",
+    "pydantic>=2.11,<3",
+    "uvicorn>=0.36,<1",
+    "fastapi-offline>=1.7.7,<2",
+    "python-multipart>=0.0.22,<1",
+    "pypdf>=7.4.2,<8",
+    "defusedxml>=0.7,<1",
+]
+[project.optional-dependencies]
+postgres = ["SQLAlchemy>=2.0.40,<2.1", "psycopg[binary]>=3.2,<4", "argon2-cffi>=25.1,<26", "email-validator>=2.2,<3"]
+test = ["httpx2>=2.18,<3", "pytest>=8.4,<10", "ruff>=0.14,<1", "mypy>=1.18,<2", "types-defusedxml"]
+
+[tool.setuptools.packages.find]
+include = ["app*"]

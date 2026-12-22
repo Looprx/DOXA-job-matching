@@ -1,0 +1,21 @@
+[build-system]
+requires = ["setuptools>=77"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "doxa-engine"
+version = "0.1.0"
+description = "Local, deterministic skill detection and project planning"
+requires-python = ">=3.11"
+
+[tool.setuptools]
+packages = ["doxa_engine", "doxa_engine.gap", "doxa_engine.data", "doxa_engine.parser", "doxa_engine.recommendation"]
+
+[tool.setuptools.package-dir]
+"doxa_engine.gap" = "skill-gap"
+"doxa_engine.data" = "data"
+"doxa_engine.parser" = "resume-parser"
+"doxa_engine.recommendation" = "recommendation"
+
+[tool.setuptools.package-data]
+"doxa_engine.data" = ["*.json"]
