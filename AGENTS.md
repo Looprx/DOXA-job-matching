@@ -1,0 +1,11 @@
+# DOXA repository conventions
+
+This is a learning project for Akhilesh. Preserve the lightweight local workflow, the original two fixture files and the public compare(required, candidate) entry point. Prefer a small running improvement with a failing test first. Explain the relevant syntax, one failure case, a trade-off, a practice exercise with a check and three concise interview questions per milestone. Only Akhilesh can confirm independent practice. Keep portfolio text as drafts.
+
+- Inspect Git status and [the roadmap](ROADMAP.md) before editing. Preserve unrelated work. Keep the tracked and proposed file layouts separate in [FILE_TREE.md](FILE_TREE.md).
+- Never send private documents to a provider. Do not log text, evidence, passwords, connection strings or tokens. Use synthetic examples. No external delivery, live applications, publication, paid resources, deployment or remote pushes without explicit authorization.
+- Match and file extraction stay stateless. Describe the result as requirement coverage. Use the existing engine from both CLI and HTTP. A missing override uses detection, while an empty list clears a group. Preserve original evidence and handle a zero denominator.
+- Keep business logic in engine or service modules. Validate HTTP contracts with Pydantic and enforce authorization on the server. Database changes append to database/postgres/migrate.sql with an immutable numbered file. Use a fresh lab for account tests.
+- Use Windows PowerShell examples first and Linux equivalents second. Keep normal startup free of database, Docker, Java, chat, paid services and training. Bundle browser assets locally. Do not expose unfinished features.
+- For the baseline run `py scripts/demo.py` and `py ai-engine/tests/test_compare.py` or substitute `python3` on Linux. In the venv run `python -m pytest -q`, `python -m ruff check .`, `python -m ruff format --check .` and `python scripts/typecheck.py`. From frontend run npm scripts lint, format:check, typecheck, test, build and e2e. See [testing](docs/guides/testing.md) for verified setup, optional flags and browser paths.
+- Update README, ROADMAP, SKILLS, INTERVIEW and the affected guides with actual outcomes, remaining limitations and the next reproducible action.

@@ -1,0 +1,15 @@
+[tool.ruff]
+line-length = 96
+target-version = "py311"
+extend-exclude = ["**/build", "**/dist", "node_modules"]
+
+[tool.ruff.lint]
+select = ["E4", "E7", "E9", "F", "I"]
+
+[tool.pytest.ini_options]
+testpaths = ["ai-engine/tests", "backend/python-api/tests", "tests/integration"]
+
+[tool.mypy]
+python_version = "3.12"
+check_untyped_defs = true
+warn_unused_ignores = true

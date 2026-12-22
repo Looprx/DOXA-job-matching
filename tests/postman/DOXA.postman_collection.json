@@ -1,0 +1,331 @@
+{
+  "info": {
+    "name": "DOXA local API",
+    "description": "Synthetic examples for an isolated local server. Keep personal data out of collection history.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://127.0.0.1:8765",
+      "type": "string"
+    }
+  ],
+  "item": [
+    {
+      "name": "Healthy service",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/health",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "health"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Healthy service', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.status).to.eql('ok');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Two matches and two projects",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/matches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "matches"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resume_text\": \"Python, FastAPI, SQL\",\n  \"job_text\": \"Required: Python, SQL, Docker, Git\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Two matches and two projects', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.coverage_percent).to.eql(50);",
+              "  pm.expect(body.matched).to.eql(['python', 'sql']);",
+              "  pm.expect(body.missing).to.eql(['docker', 'git']);",
+              "  pm.expect(body.recommendations.map(p => p.skills)).to.eql([['docker'], ['git']]);",
+              "  pm.expect(pm.response.headers.get('Cache-Control')).to.eql('no-store');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Confirm Git and keep original evidence",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/matches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "matches"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resume_text\": \"Python, FastAPI, SQL\",\n  \"job_text\": \"Required: Python, SQL, Docker, Git\",\n  \"candidate_skills\": [\n    \"Python\",\n    \"FastAPI\",\n    \"SQL\",\n    \"Git\"\n  ]\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Confirm Git and keep original evidence', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.coverage_percent).to.eql(75);",
+              "  pm.expect(body.matched).to.eql(['git', 'python', 'sql']);",
+              "  pm.expect(body.detected.candidate_skills).not.to.include('git');",
+              "  pm.expect(body.missing).to.eql(['docker']);",
+              "  pm.expect(body.recommendations).to.have.length(1);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Clear requirements",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/matches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "matches"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resume_text\": \"Python, FastAPI, SQL\",\n  \"job_text\": \"Required: Python, SQL, Docker, Git\",\n  \"required_skills\": []\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Clear requirements', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.coverage_percent).to.eql(null);",
+              "  pm.expect(body.required_skills).to.eql([]);",
+              "  pm.expect(body.recommendations).to.eql([]);",
+              "  pm.expect(body.warnings.length).to.be.greaterThan(0);",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Exclude preferred skills",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/matches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "matches"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resume_text\": \"Python, FastAPI, SQL\",\n  \"job_text\": \"Required: SQL, Python\\nPreferred: Git\"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Exclude preferred skills', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.coverage_percent).to.eql(100);",
+              "  pm.expect(body.required_skills).to.eql(['python', 'sql']);",
+              "  pm.expect(body.preferred_skills).to.eql(['git']);",
+              "  pm.expect(body.recommendations[0].kind).to.eql('stretch');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Reject blank job without echoing the resume",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/matches",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "matches"
+          ]
+        },
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"resume_text\": \"Python, FastAPI, SQL\",\n  \"job_text\": \"   \"\n}",
+          "options": {
+            "raw": {
+              "language": "json"
+            }
+          }
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Reject blank job without echoing the resume', function () {",
+              "  pm.response.to.have.status(422);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.detail).to.be.a('string');",
+              "  pm.expect(pm.response.text()).not.to.include('FastAPI');",
+              "});"
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "name": "Find a Docker project",
+      "request": {
+        "method": "GET",
+        "header": [],
+        "url": {
+          "raw": "{{baseUrl}}/api/v1/projects",
+          "host": [
+            "{{baseUrl}}"
+          ],
+          "path": [
+            "api",
+            "v1",
+            "projects"
+          ]
+        }
+      },
+      "event": [
+        {
+          "listen": "test",
+          "script": {
+            "type": "text/javascript",
+            "exec": [
+              "pm.test('Find a Docker project', function () {",
+              "  pm.response.to.have.status(200);",
+              "  const body = pm.response.json();",
+              "  pm.expect(body.projects.some(p => p.skills.includes('docker') && p.steps.length > 0)).to.eql(true);",
+              "  pm.expect(body.display_names.docker).to.eql('Docker');",
+              "});"
+            ]
+          }
+        }
+      ]
+    }
+  ]
+}

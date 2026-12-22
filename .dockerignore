@@ -1,0 +1,22 @@
+# Allow only the files needed for the stateless demo into the build context.
+**
+!constraints.txt
+!frontend/package.json
+!frontend/package-lock.json
+!frontend/index.html
+!frontend/vite.config.ts
+!frontend/tsconfig.json
+!frontend/src/**
+!frontend/public/**
+!ai-engine/pyproject.toml
+!ai-engine/data/*.json
+!ai-engine/data/__init__.py
+!ai-engine/doxa_engine/*.py
+!ai-engine/recommendation/*.py
+!ai-engine/resume-parser/*.py
+!ai-engine/skill-gap/*.py
+!backend/python-api/pyproject.toml
+!backend/python-api/app/**/*.py
+**/.env*
+**/*.pem
+**/*.key

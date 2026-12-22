@@ -1,0 +1,47 @@
+:root {
+  font-family: "DM Sans Variable", system-ui, sans-serif;
+  --heading: "Manrope Variable", "DM Sans Variable", system-ui, sans-serif;
+  --ink: #192137;
+  --soft: #515c72;
+  --muted: #616b81;
+  --light: #818ba1;
+  --line: #dfe3ec;
+  --bg: #f6f8fc;
+  --paper: #fff;
+  --wash: #f2f5fa;
+  --gold: #ffcb39;
+  --sun: #ffbf16;
+  --lemon: #fff1c5;
+  --lilac: #eae7ff;
+  --purple: #6556b8;
+  --warn: #fff5db;
+  --earth: #83540b;
+  --mint: #dcf6e9;
+  --green: #126749;
+  --red: #b32441;
+  --rose: #ffebee;
+  --shadow: 0 3px 6px #13255705, 0 8px 22px #16285003;
+  --focus: #4968d0;
+  color-scheme: light;
+}
+:root[data-theme="dark"] {
+  color-scheme: dark;
+  --ink: #f1f4ff;
+  --soft: #c0cbe1;
+  --muted: #b3bed4;
+  --light: #a8b4cc;
+  --line: #3a455e;
+  --bg: #13192a;
+  --paper: #20293d;
+  --wash: #2b354c;
+  --lemon: #514126;
+  --lilac: #393557;
+  --purple: #cac4ff;
+  --warn: #4e4028;
+  --earth: #ffda90;
+  --mint: #173f38;
+  --green: #82ebc3;
+  --red: #ffa6af;
+  --rose: #521b2a;
+  --focus: #9fb4ff;
+}
